@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet | Portfolio de Zaynab Nour Ebad</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Stardos+Stencil:wght@700&family=Homemade+Apple&family=Permanent+Marker&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PAGE PROJET : la cassette passe dans le lecteur
+   Le contenu vient de data.js (PROJETS). Pour ajouter ou modifier
+   un projet, on ne touche qu'à data.js.
+   ========================================================= */
+:root {
+  --ink: #2b2622;
+  --red: #a1221a;
+  --blue: #2c4580;
+  --cream: #f4e6cf;
+  --night: #17110c;
+  --bande: #b3261e;
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .14  0 0 0 0 .06  0 0 0 .45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background: var(--noise), radial-gradient(ellipse at 50% 0%, #f4e6cf, #e6d2b0 70%);
+  color: var(--ink);
+  font-family: 'Special Elite', monospace;
+  font-size: 18px;
+}
+body.intro-on { overflow: hidden; }
+a { color: inherit; }
+
+/* ---------- Générique d'ouverture ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #2a1f16, #0b0805 75%);
+  color: var(--cream);
+  cursor: pointer;
+  transition: opacity .9s ease, visibility .9s;
+}
+.intro.out { opacity: 0; visibility: hidden; }
+.intro::before, .intro::after { content: ""; position: absolute; left: 0; right: 0; height: 11vh; background: #000; z-index: 2; }
+.intro::before { top: 0; } .intro::after { bottom: 0; }
+.grain { position: absolute; inset: -50%; background: var(--noise); opacity: .5; animation: grain .5s steps(4) infinite; pointer-events: none; }
+@keyframes grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+
+.deck { position: relative; width: min(520px, 84vw); transition: opacity .6s, transform .8s; }
+.deck-body {
+  position: relative; padding: 34px 30px 26px;
+  background: linear-gradient(180deg, #3a332c, #241f1a);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 30px 60px rgba(0,0,0,.6);
+}
+.slot { position: relative; height: 190px; border-radius: 6px; background: #0e0b08; box-shadow: inset 0 6px 18px rgba(0,0,0,.9); overflow: hidden; }
+.slot .tape-in { position: absolute; left: 50%; top: 50%; width: 82%; transform: translate(-50%, -260%) rotate(-6deg); animation: insert 1.1s cubic-bezier(.3,1.25,.5,1) .4s forwards; }
+@keyframes insert { to { transform: translate(-50%, -50%) rotate(0); } }
+.slot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.07), transparent 40%); pointer-events: none; }
+.deck-row { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; font-family: 'Stardos Stencil', serif; letter-spacing: .2em; font-size: 13px; color: #b8a890; }
+.keys { display: flex; gap: 8px; }
+.key { width: 46px; height: 30px; border-radius: 3px; background: linear-gradient(#cfc6b6, #8f877a); box-shadow: 0 4px 0 #4a443c; display: grid; place-items: center; }
+.key i { display: block; width: 0; height: 0; border-left: 11px solid #2b2622; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.key.play.down { transform: translateY(3px); box-shadow: 0 1px 0 #4a443c; }
+.led { width: 9px; height: 9px; border-radius: 50%; background: #4a1410; display: inline-block; margin-right: 8px; vertical-align: middle; }
+.led.on { background: #ff3b2a; box-shadow: 0 0 10px #ff3b2a; }
+
+.credits-open { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; z-index: 3; }
+.credits-open > div { opacity: 0; transform: scale(1.06); transition: opacity 1s, transform 3s ease-out; }
+.credits-open .c1 { font-size: 15px; letter-spacing: .5em; text-transform: uppercase; color: #c8b89c; }
+.credits-open .c2 { font-family: 'Permanent Marker', cursive; font-size: clamp(52px, 10vw, 120px); line-height: 1; color: var(--cream); text-shadow: 0 0 40px rgba(255,200,140,.25); }
+.credits-open .c2 small { display: block; margin-top: 18px; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: .3em; text-transform: uppercase; color: #c8b89c; }
+.intro.s-deck-out .deck { opacity: 0; transform: scale(.94); }
+.intro.s-c1 .c1, .intro.s-c2 .c2 { opacity: 1; transform: scale(1); }
+.intro.s-c2 .c1 { opacity: 0; }
+.skip { position: absolute; right: 26px; bottom: calc(11vh + 18px); z-index: 4; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: #8f8270; }
+
+/* ---------- Ouverture de la page : écran large ---------- */
+.screen {
+  position: relative;
+  min-height: 88vh;
+  display: grid; align-items: center;
+  padding: 90px 6vw;
+  background: radial-gradient(ellipse at 70% 40%, #3a2a1c, #120d09 70%);
+  color: var(--cream);
+  overflow: hidden;
+}
+.screen .grain { opacity: .35; }
+.screen::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.7)); pointer-events: none; }
+.screen::after { content: ""; position: absolute; left: -20%; top: -40%; width: 60%; height: 180%; background: linear-gradient(100deg, transparent, rgba(255,214,160,.10), transparent); transform: rotate(14deg); pointer-events: none; }
+.hero { position: relative; z-index: 1; max-width: 1180px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: center; }
+.slate { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: #c8b89c; display: flex; gap: 18px; flex-wrap: wrap; }
+.slate span { border: 1px solid rgba(200,184,156,.5); padding: 5px 10px; }
+.hero h1 { font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: clamp(54px, 8vw, 110px); line-height: .95; margin: 22px 0 18px; color: var(--cream); }
+.hero .lead { font-size: 20px; line-height: 1.7; max-width: 620px; color: #e9dcc4; }
+.tags { margin-top: 24px; }
+.tag { display: inline-block; margin: 0 10px 10px 0; padding: 6px 13px; border: 1px solid rgba(244,230,207,.45); font-size: 14px; letter-spacing: .08em; color: #e9dcc4; }
+.live { display: inline-block; margin-top: 18px; padding: 12px 22px; background: var(--red); color: var(--cream); text-decoration: none; font-family: 'Stardos Stencil', serif; letter-spacing: .14em; font-size: 15px; transition: transform .2s; }
+.live:hover { transform: scale(1.04); }
+.tape { position: relative; transform: rotate(-5deg); filter: drop-shadow(0 20px 30px rgba(0,0,0,.6)); animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: rotate(-3deg) translateY(-10px); } }
+.tape img { display: block; width: 100%; }
+.tape .t-name { position: absolute; left: 15%; right: 12%; top: 11%; font-family: 'Permanent Marker', cursive; font-size: 30px; white-space: nowrap; overflow: hidden; color: var(--ink); }
+.tape .t-band { position: absolute; left: 9.5%; top: 13%; width: 2.6%; height: 62%; background: var(--bande); opacity: .75; mix-blend-mode: multiply; }
+.tape .t-sub { position: absolute; left: 15%; top: 63%; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6f6456; }
+.scroll-cue { position: absolute; left: 50%; bottom: 26px; z-index: 1; transform: translateX(-50%); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #a89880; animation: cue 2s ease-in-out infinite; }
+@keyframes cue { 50% { transform: translate(-50%, 8px); opacity: .5; } }
+
+/* ---------- Contenu ---------- */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 70px 30px 120px; }
+.sheet { background: var(--noise), #f6efe0; box-shadow: 0 1px 0 #ddd2bd, 0 2px 0 #f6efe0, 0 3px 0 #d6cab3, 0 12px 28px rgba(60,40,15,.2); padding: 30px 34px; }
+.infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 34px; margin-top: -130px; position: relative; z-index: 2; }
+.infos dt { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: #8a7a68; }
+.infos > div { min-width: 0; }
+.infos dd { font-size: 17px; border-bottom: 1px dotted rgba(43,38,34,.45); padding: 5px 0 9px; overflow-wrap: anywhere; }
+.infos dd a { color: inherit; }
+.stamps { margin-top: 22px; }
+.stamp { display: inline-block; margin: 0 10px 10px 0; padding: 4px 12px; border: 2px solid var(--blue); color: var(--blue); font-family: 'Stardos Stencil', serif; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.stamp:nth-child(2n) { transform: rotate(-2deg); }
+.stamp:nth-child(3n) { transform: rotate(1.5deg); border-color: var(--red); color: var(--red); }
+
+.track { scroll-margin-top: 30px; }
+.track-head { display: flex; align-items: baseline; gap: 18px; margin: 80px 0 26px; }
+.track-head .num { font-family: 'Stardos Stencil', serif; font-size: 14px; letter-spacing: .25em; color: var(--red); white-space: nowrap; }
+.track-head h2 { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 44px); line-height: 1.05; }
+.track-head::after { content: ""; flex: 1; height: 1px; background: rgba(43,38,34,.3); align-self: center; }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.seen { opacity: 1; transform: none; }
+
+/* Pellicule de captures */
+.film { position: relative; margin: 0 -30px; padding: 34px 0; background: #15100c; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, transparent 0 12px, #e8dcc4 12px 26px, transparent 26px 36px); opacity: .85; }
+.film::before { top: 10px; } .film::after { bottom: 10px; }
+.frames { display: flex; gap: 22px; overflow-x: auto; padding: 0 30px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.frame { flex: 0 0 min(460px, 80vw); scroll-snap-align: center; background: #000; border: 0; padding: 0; cursor: zoom-in; text-align: left; font: inherit; color: #d8c9ae; transition: transform .3s; }
+.frame:hover { transform: scale(1.02); }
+.frame img, .frame .noimg { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; filter: sepia(.15); }
+.frame .noimg { display: grid; place-items: center; background: repeating-linear-gradient(45deg, #2a221b 0 10px, #221b15 10px 20px); color: #8f8270; font-size: 13px; letter-spacing: .2em; }
+.frame span { display: block; padding: 10px 4px 0; font-size: 14px; line-height: 1.5; }
+
+.text p { font-size: 18px; line-height: 1.9; margin-bottom: 16px; }
+.text p:last-child { margin-bottom: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.text + .cards { margin-top: 26px; }
+.card { position: relative; padding: 34px 22px 22px; background: var(--noise), repeating-linear-gradient(transparent 0 29px, rgba(44,69,128,.15) 29px 30px), #fbf6ea; box-shadow: 0 6px 16px rgba(0,0,0,.16); transition: transform .3s; }
+.card:hover { transform: translateY(-4px) rotate(-.5deg); }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 24px; height: 1px; background: rgba(161,34,26,.45); }
+.card h3 { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 21px; margin-bottom: 6px; }
+.card p { font-size: 16px; line-height: 30px; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.note { background: var(--noise), #fff3a8; padding: 26px 24px; box-shadow: 0 10px 18px rgba(0,0,0,.18); }
+.note:nth-child(1) { transform: rotate(-2deg); }
+.note:nth-child(2) { transform: rotate(1.5deg); background: var(--noise), #ffd9cf; }
+.note:nth-child(3) { transform: rotate(-1deg); background: var(--noise), #d8ecd0; }
+.note h3 { font-family: 'Homemade Apple', cursive; font-weight: 400; font-size: 18px; line-height: 1.7; margin-bottom: 8px; }
+.note p { font-size: 16px; line-height: 1.7; }
+
+/* ---------- Générique de fin ---------- */
+.end { position: relative; padding: 110px 6vw 150px; background: radial-gradient(ellipse at 50% 30%, #2a1f16, #0b0805 75%); color: var(--cream); text-align: center; overflow: hidden; }
+.end .grain { opacity: .3; }
+.end > * { position: relative; }
+.end .fin { font-family: 'Abril Fatface', serif; font-size: clamp(60px, 10vw, 120px); line-height: 1; }
+.roll { margin: 50px auto 0; max-width: 640px; }
+.roll div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 9px 0; font-size: 17px; }
+.roll dt { text-align: right; color: #a89880; letter-spacing: .15em; text-transform: uppercase; font-size: 13px; padding-top: 3px; }
+.roll dd { text-align: left; }
+.nav { display: flex; justify-content: center; gap: 22px; margin-top: 60px; flex-wrap: wrap; }
+.nav a { display: block; min-width: 240px; padding: 16px 20px; border: 1px solid rgba(244,230,207,.35); text-decoration: none; transition: background .2s, border-color .2s; }
+.nav a:hover { background: rgba(244,230,207,.08); border-color: var(--cream); }
+.nav small { display: block; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #a89880; }
+.nav b { display: block; margin-top: 6px; font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 26px; }
+
+/* ---------- Lecteur fixe : bobines, compteur, pistes ---------- */
+.hud {
+  position: fixed; right: 22px; bottom: 22px; z-index: 20;
+  width: 250px; padding: 14px 16px 12px;
+  background: linear-gradient(180deg, #3a332c, #221d18);
+  border-radius: 8px; color: #d8c9ae;
+  box-shadow: 0 16px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: opacity .5s, transform .5s;
+}
+body.intro-on .hud { opacity: 0; transform: translateY(20px); }
+.hud-top { display: flex; align-items: center; gap: 12px; }
+.window { flex: 1; display: flex; justify-content: space-around; align-items: center; height: 54px; border-radius: 4px; background: #0e0b08; box-shadow: inset 0 3px 8px #000; }
+.reel { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #e7dcc7 0 5px, #3b332b 6px 9px, transparent 10px), repeating-conic-gradient(#cdbfa6 0 20deg, #8b7e6a 20deg 60deg); border: 3px solid #5a4e40; }
+.counter { font-family: 'Stardos Stencil', serif; font-size: 20px; letter-spacing: .12em; padding: 4px 8px; background: #0e0b08; color: #ffb36b; border-radius: 3px; text-shadow: 0 0 6px rgba(255,150,60,.5); }
+.hud ol { list-style: none; margin-top: 10px; max-height: 40vh; overflow-y: auto; }
+.hud li a { display: flex; gap: 10px; padding: 5px 4px; font-size: 13px; text-decoration: none; color: #a89880; border-radius: 3px; transition: color .2s, background .2s; }
+.hud li a i { font-style: normal; color: #6f6456; min-width: 18px; }
+.hud li a.on { color: #ffd9a8; background: rgba(255,179,107,.08); }
+.hud li a.on i { color: #ff3b2a; }
+.hud-toggle { display: none; }
+
+.back {
+  position: fixed; left: 26px; bottom: 24px; z-index: 20;
+  padding: 7px 14px 7px 40px;
+  border: 3px solid var(--red); outline: 1px solid var(--red); outline-offset: 3px;
+  font-family: 'Stardos Stencil', serif; font-size: 15px; line-height: 1.1; letter-spacing: .12em;
+  color: var(--red); text-decoration: none; transform: rotate(-7deg);
+  background: rgba(244,230,207,.85); transition: transform .3s;
+}
+.back::before { content: ""; position: absolute; left: 12px; top: 50%; margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 16px solid var(--red); }
+.back:hover { transform: rotate(-3deg) scale(1.06); }
+
+.lightbox { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(10,7,4,.92); padding: 30px; cursor: zoom-out; }
+.lightbox.on { display: grid; }
+.lightbox img { max-width: 100%; max-height: 84vh; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+.lightbox p { color: var(--cream); font-size: 17px; margin-top: 14px; text-align: center; }
+
+/* Sur écran moyen, la liste des pistes s'ouvre au survol du lecteur */
+@media (min-width: 901px) and (max-width: 1500px) {
+  .hud ol { max-height: 0; margin-top: 0; overflow: hidden; transition: max-height .4s, margin .4s; }
+  .hud:hover ol { max-height: 40vh; margin-top: 10px; }
+  .hud-top::after { content: "PISTES"; position: absolute; left: 16px; bottom: -2px; font-size: 10px; letter-spacing: .25em; color: #6f6456; }
+  .hud { padding-bottom: 18px; }
+  .hud:hover { padding-bottom: 12px; }
+  .hud:hover .hud-top::after { display: none; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 34px; }
+  .tape { max-width: 300px; order: -1; }
+  .screen { padding: 70px 22px 90px; min-height: auto; }
+  .wrap { padding: 50px 18px 130px; }
+  .infos { margin-top: -60px; }
+  .sheet { padding: 24px 20px; }
+  .film { margin: 0 -18px; }
+  .hud { right: 12px; bottom: 12px; width: auto; padding: 8px 10px; }
+  .hud ol { display: none; }
+  .hud.open ol { display: block; }
+  .hud .window { width: 100px; height: 44px; flex: none; }
+  .reel { width: 32px; height: 32px; }
+  .hud-toggle { display: block; background: none; border: 0; color: #d8c9ae; font: inherit; font-size: 11px; letter-spacing: .2em; padding: 6px 2px 0; cursor: pointer; }
+  .back { left: 12px; bottom: 14px; transform: rotate(-7deg) scale(.85); }
+  .roll div { grid-template-columns: 1fr; gap: 2px; text-align: center; }
+  .roll dt, .roll dd { text-align: center; }
+  .track-head { margin-top: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain, .tape, .scroll-cue { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body class="intro-on">
+
+<div class="intro" id="intro">
+  <div class="grain"></div>
+  <div class="deck">
+    <div class="deck-body">
+      <div class="slot"><img class="tape-in" src="assets/cassette.webp" alt=""></div>
+      <div class="deck-row"><span><span class="led" id="led"></span>LECTURE</span><div class="keys"><span class="key"></span><span class="key play" id="playkey"><i></i></span><span class="key"></span></div></div>
+    </div>
+  </div>
+  <div class="credits-open">
+    <div class="c1">Une production Zaynab Nour Ebad</div>
+  </div>
+  <div class="credits-open">
+    <div class="c2" id="c2"></div>
+  </div>
+  <div class="skip">Cliquer pour passer</div>
+</div>
+
+<header class="screen">
+  <div class="grain"></div>
+  <div class="hero" id="hero"></div>
+  <div class="scroll-cue">Lecture en cours</div>
+</header>
+<main class="wrap" id="root"></main>
+<footer class="end" id="end"></footer>
+
+<aside class="hud" id="hud">
+  <div class="hud-top">
+    <div class="window"><div class="reel"></div><div class="reel"></div></div>
+    <div class="counter" id="counter">000</div>
+  </div>
+  <ol id="tracks"></ol>
+  <button class="hud-toggle" id="hud-toggle">PISTES</button>
+</aside>
+<a class="back" href="index.html#carton">RETURN<br>TO SENDER</a>
+<div class="lightbox" id="lightbox"><div><img alt=""><p></p></div></div>
+
+<script src="data.js"></script>
+<script>
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+const id = new URLSearchParams(location.search).get('id');
+const i = PROJETS.findIndex(x => x.id === id);
+const p = PROJETS[i >= 0 ? i : 0];
+const k = PROJETS.indexOf(p);
+const prev = PROJETS[(k - 1 + PROJETS.length) % PROJETS.length];
+const next = PROJETS[(k + 1) % PROJETS.length];
+document.title = p.nom + ' | Portfolio de Zaynab Nour Ebad';
+document.documentElement.style.setProperty('--bande', p.bande);
+const face = k % 2 ? 'B' : 'A';
+
+/* La liste des pistes : aperçu, sections, bilan */
+const tracks = [];
+if (p.captures.length) tracks.push({ id: 'apercu', titre: 'Aperçu' });
+p.sections.forEach((s, n) => tracks.push({ id: 'piste-' + n, titre: s.titre }));
+if (p.bilan.length) tracks.push({ id: 'bilan', titre: "Ce que j'en retiens" });
+const head = (t, n) => `<div class="track-head"><span class="num">PISTE ${n + 1}</span><h2>${esc(t.titre)}</h2></div>`;
+
+document.getElementById('c2').innerHTML = `${esc(p.nom)}<small>${esc(p.type)}</small>`;
+
+document.getElementById('hero').innerHTML = `
+  <div>
+    <div class="slate"><span>Cassette ${String(k + 1).padStart(2, '0')}</span><span>Face ${face}</span><span>${esc(p.sous)}</span></div>
+    <h1>${esc(p.nom)}</h1>
+    <p class="lead">${esc(p.accroche)}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    ${p.lien ? `<a class="live" href="${p.lien}" target="_blank" rel="noopener">${esc(p.lienTexte || "VOIR LE PROJET EN LIGNE")}</a>` : ''}
+  </div>
+  <div class="tape">
+    <img src="assets/cassette.webp" alt="">
+    <div class="t-band"></div>
+    <div class="t-name">${esc(p.nom)}</div>
+    <div class="t-sub">${esc(p.sous)}</div>
+  </div>`;
+
+let n = 0, html = '';
+html += `<dl class="infos sheet reveal">${p.infos.map(x => `<div><dt>${esc(x.label)}</dt><dd>${/^(démo|code)/i.test(x.label) && p.lien ? `<a href="${p.lien}" target="_blank" rel="noopener">${esc(x.valeur)}</a>` : esc(x.valeur)}</dd></div>`).join('')}</dl>
+  <div class="stamps reveal">${p.competences.map(c => `<span class="stamp">${esc(c)}</span>`).join('')}</div>`;
+if (p.captures.length) {
+  html += `<section class="track" id="apercu">${head(tracks[n], n++)}<div class="film reveal"><div class="frames">${p.captures.map(c => `
+    <button class="frame" data-src="${c.image}" data-cap="${esc(c.legende)}">
+      ${c.image ? `<img src="${c.image}" alt="${esc(c.legende)}" loading="lazy">` : `<div class="noimg">CAPTURE À VENIR</div>`}
+      <span>${esc(c.legende)}</span></button>`).join('')}</div></div></section>`;
+}
+p.sections.forEach((s, j) => {
+  html += `<section class="track" id="piste-${j}">${head(tracks[n], n++)}`;
+  if (s.textes.length) html += `<div class="text sheet reveal">${s.textes.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+  if (s.cartes.length) html += `<div class="cards">${s.cartes.map(c => `<div class="card reveal"><h3>${esc(c.titre)}</h3><p>${esc(c.texte)}</p></div>`).join('')}</div>`;
+  html += `</section>`;
+});
+if (p.bilan.length) html += `<section class="track" id="bilan">${head(tracks[n], n++)}<div class="notes">${p.bilan.map(b => `<div class="note reveal"><h3>${esc(b.titre)}</h3><p>${esc(b.texte)}</p></div>`).join('')}</div></section>`;
+document.getElementById('root').innerHTML = html;
+
+/* Générique de fin */
+const val = l => (p.infos.find(x => x.label.toLowerCase().includes(l)) || {}).valeur;
+const roll = [
+  ['Réalisation', 'Zaynab Nour Ebad'],
+  ['Technologies', p.tags.join(', ')],
+  ...p.infos.filter(x => !/techno/i.test(x.label)).slice(0, 3).map(x => [x.label, x.valeur]),
+  ['Compétences mobilisées', p.competences.join(', ')],
+  ['Production', 'BTS SIO, option SLAM, Lyon']
+];
+document.getElementById('end').innerHTML = `
+  <div class="grain"></div>
+  <div class="fin">Fin</div>
+  <dl class="roll">${roll.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+  <nav class="nav">
+    <a href="projet.html?id=${prev.id}"><small>Cassette précédente</small><b>${esc(prev.nom)}</b></a>
+    <a href="projet.html?id=${next.id}"><small>Cassette suivante</small><b>${esc(next.nom)}</b></a>
+  </nav>`;
+
+document.getElementById('tracks').innerHTML = tracks.map((t, j) => `<li><a href="#${t.id}" data-id="${t.id}"><i>${j + 1}</i>${esc(t.titre)}</a></li>`).join('');
+
+/* Générique d'ouverture, passable d'un clic ou d'une touche */
+const intro = document.getElementById('intro');
+const T = [];
+function endIntro() {
+  T.forEach(clearTimeout);
+  intro.classList.add('out');
+  document.body.classList.remove('intro-on');
+  sessionStorage.setItem('vu-' + p.id, '1');
+}
+if (sessionStorage.getItem('vu-' + p.id) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  intro.style.display = 'none'; document.body.classList.remove('intro-on');
+} else {
+  T.push(setTimeout(() => { document.getElementById('playkey').classList.add('down'); document.getElementById('led').classList.add('on'); }, 1700));
+  T.push(setTimeout(() => intro.classList.add('s-deck-out', 's-c1'), 2300));
+  T.push(setTimeout(() => intro.classList.add('s-c2'), 3800));
+  T.push(setTimeout(endIntro, 5600));
+  intro.addEventListener('click', endIntro);
+  addEventListener('keydown', e => { if (!intro.classList.contains('out')) endIntro(); }, { once: true });
+}
+
+/* Apparition des blocs au défilement et piste en cours */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const links = [...document.querySelectorAll('#tracks a')];
+const reels = document.querySelectorAll('.reel');
+const counter = document.getElementById('counter');
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight || 1;
+  reels.forEach((r, j) => r.style.transform = `rotate(${y * (j ? .9 : .6)}deg)`);
+  counter.textContent = String(Math.round(y / max * 999)).padStart(3, '0');
+  let cur = null;
+  tracks.forEach(t => { const el = document.getElementById(t.id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = t.id; });
+  links.forEach(a => a.classList.toggle('on', a.dataset.id === cur));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const hud = document.getElementById('hud');
+document.getElementById('hud-toggle').addEventListener('click', () => hud.classList.toggle('open'));
+links.forEach(a => a.addEventListener('click', () => hud.classList.remove('open')));
+
+/* Agrandir une capture */
+const lb = document.getElementById('lightbox');
+document.querySelectorAll('.frame').forEach(b => b.addEventListener('click', () => {
+  if (!b.dataset.src) return;
+  lb.querySelector('img').src = b.dataset.src;
+  lb.querySelector('p').textContent = b.dataset.cap;
+  lb.classList.add('on');
+}));
+lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>

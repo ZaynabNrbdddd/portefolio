@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Carton kraft fermé, scotch et initiales : le portfolio en une icône -->
+  <path d="M6 18 L32 8 L58 18 L58 50 L32 60 L6 50 Z" fill="#c8955a"/>
+  <path d="M6 18 L32 28 L58 18 L32 8 Z" fill="#dcae74"/>
+  <path d="M32 28 L32 60 L58 50 L58 18 Z" fill="#b07d44"/>
+  <path d="M19 13 L45 23 L45 31 L19 21 Z" fill="#e9d9b8" opacity=".9"/>
+  <text x="19" y="49" font-family="Georgia, serif" font-weight="900" font-size="17" fill="#a1221a" transform="rotate(-8 19 49)">ZN</text>
+</svg>
