@@ -1243,15 +1243,30 @@ const CONTENU = {
     "outils": [
       {
         "groupe": "Développement",
-        "liste": ["VS Code", "Git et GitHub", "API REST et webhooks", "JSON", "Postman"]
+        "liste": [
+          "VS Code",
+          "Git et GitHub",
+          "API REST et webhooks",
+          "JSON",
+          "Postman"
+        ]
       },
       {
         "groupe": "IA et automatisation",
-        "liste": ["Yuma AI", "Gorgias", "Claude et connecteurs MCP"]
+        "liste": [
+          "Yuma AI",
+          "Gorgias",
+          "Claude et connecteurs MCP"
+        ]
       },
       {
         "groupe": "Plateformes métier",
-        "liste": ["HubSpot (CRM)", "Shopify", "Shippingbo", "Stay AI"]
+        "liste": [
+          "HubSpot (CRM)",
+          "Shopify",
+          "Shippingbo",
+          "Stay AI"
+        ]
       }
     ],
     "competences": [
@@ -1270,7 +1285,12 @@ const CONTENU = {
         "titre": "Yuma AI lance Deep Search pour interroger ses tickets en langage naturel",
         "resume": "Une nouvelle fonction de la plateforme que j'utilise chez NAALI : on pose une question en français courant et Yuma répond en s'appuyant sur l'historique des tickets, avec ses sources. Pour mes rapports mensuels, c'est un moyen rapide de repérer les vraies raisons de contact des clients.",
         "source": "Yuma AI",
-        "lien": "https://www.yuma.ai/blogs/yuma-ai-releases-deep-search-a-new-way-to-talk-to-your-tickets-and-uncover-your-customer-voice"
+        "lien": "https://www.yuma.ai/blogs/yuma-ai-releases-deep-search-a-new-way-to-talk-to-your-tickets-and-uncover-your-customer-voice",
+        "analyse": "L'article présente Deep Search, une recherche en langage naturel dans tout l'historique des tickets, qui cite les tickets sur lesquels elle s'appuie. Ce qui m'a intéressée, c'est le changement de rôle de l'IA : elle ne sert plus seulement à répondre aux clients, elle aide aussi à les comprendre. Le point de vigilance, c'est que la réponse dépend de la qualité des tickets : il faut donc toujours vérifier les sources citées avant de s'en servir.",
+        "apport": "Pour mes rapports mensuels, je repérais les motifs de contact en lisant et en classant les tickets à la main. Avec Deep Search, je peux poser directement la question (par exemple « pourquoi les clients ont-ils contacté le service ce mois-ci ? »), puis contrôler les tickets cités avant de reporter un chiffre à la direction. Je gagne du temps sans perdre en fiabilité.",
+        "lie": {
+          "texte": "Mission chez NAALI : analyse des performances et reporting"
+        }
       },
       {
         "date": "23 novembre 2026",
@@ -1278,7 +1298,12 @@ const CONTENU = {
         "titre": "Le serveur MCP de Gorgias : brancher Claude ou ChatGPT à son helpdesk",
         "resume": "Gorgias propose son propre serveur MCP, qui laisse un assistant IA lire et modifier le helpdesk avec les droits de la personne connectée. Comme je connecte déjà nos outils à Claude chez NAALI, cet article m'a aidée à comprendre ce que l'IA pourrait faire, et surtout ses limites.",
         "source": "eesel AI",
-        "lien": "https://www.eesel.ai/blog/gorgias-mcp-server"
+        "lien": "https://www.eesel.ai/blog/gorgias-mcp-server",
+        "analyse": "Le MCP est un protocole qui permet de brancher un assistant IA sur un logiciel de façon standard. L'article explique que le serveur MCP de Gorgias agit avec les droits de la personne connectée : l'IA peut chercher un ticket, répondre ou ajouter une étiquette, mais pas plus que l'utilisateur lui-même. L'article est clair sur les possibilités, mais aussi sur les risques : une IA qui peut modifier le helpdesk doit être encadrée.",
+        "apport": "Je connecte déjà nos outils à Claude chez NAALI. Cet article m'a aidée à mieux définir ce que l'on peut confier à l'IA et ce qui doit rester validé par un humain, et à vérifier les droits d'accès avant d'activer une connexion. C'est aussi un bon exemple de sécurité appliquée : le principe du moindre privilège vu en cours.",
+        "lie": {
+          "texte": "Missions chez NAALI : création de nouvelles solutions IA, maintenance des agents IA"
+        }
       },
       {
         "date": "17 novembre 2026",
@@ -1286,7 +1311,12 @@ const CONTENU = {
         "titre": "Zendesk CX Trends 2027 : l'ère de la gestion de l'IA",
         "resume": "Le rapport annuel de Zendesk explique que les entreprises vont devoir gérer l'IA comme une équipe à part entière, et non plus comme un simple outil. C'est exactement ce que je vis au quotidien en pilotant et en vérifiant les agents IA du service client.",
         "source": "Zendesk",
-        "lien": "https://www.zendesk.com/cxtrends/"
+        "lien": "https://www.zendesk.com/cxtrends/",
+        "analyse": "Le rapport annonce que l'IA ne doit plus être vue comme un simple outil, mais comme une équipe à part entière : il faut la former, la surveiller et mesurer ses résultats comme ceux d'un collaborateur. Zendesk vend lui-même des solutions d'IA, donc je lis ses chiffres avec du recul, mais la tendance correspond à ce que j'observe sur le terrain.",
+        "apport": "Ce rapport m'a confortée dans ma façon de travailler : relire régulièrement les réponses des agents IA, corriger leurs erreurs et suivre leurs indicateurs. Il m'a aussi donné des arguments pour expliquer pourquoi ce temps de supervision est nécessaire, et pas une perte de temps.",
+        "lie": {
+          "texte": "Mission chez NAALI : maintenance et vérification des agents IA"
+        }
       },
       {
         "date": "10 novembre 2026",
@@ -1294,7 +1324,12 @@ const CONTENU = {
         "titre": "Les indicateurs du service client qui comptent : CSAT, NPS, CES et FCR",
         "resume": "Un rappel clair des quatre grands indicateurs de satisfaction et de ce que chacun mesure vraiment. Je m'en sers pour compléter mes reportings et pour choisir quoi suivre côté B2B, où nous n'avions pas encore de mesure formalisée.",
         "source": "Decagon",
-        "lien": "https://decagon.ai/blog/customer-service-metrics"
+        "lien": "https://decagon.ai/blog/customer-service-metrics",
+        "analyse": "L'article distingue quatre indicateurs : le CSAT (satisfaction après un échange), le NPS (envie de recommander la marque), le CES (effort fourni par le client pour obtenir une réponse) et le FCR (demandes résolues dès le premier contact). Son idée principale : aucun indicateur ne suffit seul, il faut en croiser plusieurs pour avoir une vraie image du service.",
+        "apport": "Je m'en sers pour rendre mes reportings plus complets et pour mieux mesurer l'efficacité des agents IA, au-delà du simple nombre de tickets traités. Il m'a aussi servi de base pour réfléchir aux indicateurs à suivre côté B2B, avec les pharmacies, où nous n'avions pas encore de mesure formalisée.",
+        "lie": {
+          "texte": "Missions chez NAALI : reporting et extension de l'IA au B2B"
+        }
       },
       {
         "date": "8 novembre 2026",
@@ -1302,7 +1337,13 @@ const CONTENU = {
         "titre": "Quelle IA pour coder en novembre 2026 ?",
         "resume": "Un comparatif à jour des modèles et des outils pour programmer, des assistants dans l'éditeur aux agents autonomes. En tant que future développeuse, ça m'aide à choisir mes outils et à comprendre comment le métier évolue vers plus de pilotage et de relecture.",
         "source": "Tech Insider",
-        "lien": "https://tech-insider.org/fr/?p=8325"
+        "lien": "https://tech-insider.org/fr/?p=8325",
+        "analyse": "Le comparatif oppose les assistants intégrés à l'éditeur, qui proposent du code pendant qu'on écrit, et les agents autonomes, capables de réaliser une tâche entière. Il montre que le métier de développeur évolue : on écrit moins chaque ligne soi-même, et on passe plus de temps à décrire le besoin, à relire et à tester.",
+        "apport": "Sur mes projets personnels et scolaires, l'article m'aide à choisir l'outil adapté à chaque tâche. Surtout, il me rappelle une règle que je m'impose : je dois comprendre et savoir expliquer chaque partie de mon code, ce qui est indispensable pour l'oral du BTS comme en entreprise.",
+        "lie": {
+          "texte": "Projet Tribune, coach d'éloquence",
+          "lien": "projet.html?id=tribune"
+        }
       },
       {
         "date": "25 novembre 2026",
@@ -1310,7 +1351,12 @@ const CONTENU = {
         "titre": "Commerce agentique : quels enjeux pour les enseignes avant le Black Friday 2026 ?",
         "resume": "L'article fait le point sur la place de l'IA dans le commerce en ligne au moment du plus gros pic de l'année. NAALI étant un site e-commerce, c'est la période où le service client est le plus sollicité, donc celle où nos agents IA doivent être les plus fiables.",
         "source": "Cegid",
-        "lien": "https://www.cegid.com/fr/blog/commerce-agentique-tendances-black-friday-2026/"
+        "lien": "https://www.cegid.com/fr/blog/commerce-agentique-tendances-black-friday-2026/",
+        "analyse": "L'article explique que des agents IA commencent à comparer et à acheter à la place des clients, et que le Black Friday, le plus gros pic de l'année, devient un test grandeur nature pour ces outils. Il insiste sur un point : plus l'IA prend de place, plus une erreur coûte cher en image et en ventes.",
+        "apport": "NAALI est un site e-commerce : le Black Friday est la période où le service client reçoit le plus de demandes. L'article m'a poussée à anticiper : vérifier avant le pic les réponses de nos agents IA sur les questions les plus fréquentes (livraison, suivi de commande, promotions) et prévoir plus de surveillance pendant cette période.",
+        "lie": {
+          "texte": "Mission chez NAALI : développement de l'IA service client"
+        }
       }
     ]
   },

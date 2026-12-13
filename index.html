@@ -1107,6 +1107,28 @@ body.has-open .rts:hover { transform: rotate(-3deg) scale(1.06); }
 .article .by { font-style: italic; font-size: 13px; color: #5b5144; margin-bottom: 10px; }
 .article p { font-size: 16px; line-height: 1.6; text-align: justify; hyphens: auto; }
 .article p::first-letter { float: left; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 46px; line-height: .9; padding: 4px 6px 0 0; }
+/* Coupure de presse : analyse d'un article */
+.coupure-fond { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px 16px; background: rgba(20,14,8,.62); overflow-y: auto; }
+.coupure-fond[hidden] { display: none; }
+.coupure {
+  position: relative; width: min(720px, 100%); max-height: calc(100vh - 48px); overflow-y: auto;
+  padding: 34px 38px 30px; background: var(--noise), #f1e7d2; color: #2a241c;
+  font-family: 'Old Standard TT', serif; transform: rotate(-.6deg);
+  box-shadow: 0 24px 50px rgba(0,0,0,.45);
+  clip-path: polygon(0 1%, 4% 0, 9% 1.2%, 15% .2%, 22% 1%, 30% 0, 38% .9%, 47% .1%, 55% 1%, 63% 0, 71% .8%, 80% .1%, 88% 1%, 95% .2%, 100% 1%, 99.4% 50%, 100% 99%, 94% 100%, 86% 99.1%, 77% 100%, 68% 99.2%, 59% 100%, 50% 99%, 41% 100%, 32% 99.1%, 23% 100%, 14% 99.2%, 6% 100%, 0 99%, .6% 50%);
+}
+.coupure:focus { outline: none; }
+.coupure .rub { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #a1221a; }
+.coupure h2 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30px; line-height: 1.15; margin: 8px 40px 8px 0; }
+.coupure .by { font-style: italic; font-size: 14px; color: #5b5144; padding-bottom: 14px; border-bottom: 3px double #2a241c; }
+.coupure h3 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 20px 0 6px; }
+.coupure p { font-size: 17.5px; line-height: 1.65; text-align: justify; hyphens: auto; }
+.coupure p a { color: #a1221a; }
+.coupure-lien { display: inline-block; margin-top: 24px; padding: 11px 20px; border: 2px solid #a1221a; color: #a1221a; font-family: 'Stardos Stencil', serif; font-size: 15px; letter-spacing: .1em; text-decoration: none; transition: background .2s, color .2s; }
+.coupure-lien:hover { background: #a1221a; color: #f1e7d2; }
+.coupure-fermer { position: absolute; top: 14px; right: 16px; width: 38px; height: 38px; border: 1.5px solid #2a241c; border-radius: 50%; background: transparent; font-size: 24px; line-height: 1; color: #2a241c; cursor: pointer; }
+.coupure-fermer:hover { background: #2a241c; color: #f1e7d2; }
+@media (max-width: 600px) { .coupure { padding: 28px 20px 24px; transform: none; } .coupure h2 { font-size: 24px; } }
 .article .read { display: inline-block; margin-top: 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #2a241c; }
 
 /* ---------- Entreprise : le dossier ---------- */
@@ -2071,15 +2093,18 @@ function renderVeille() {
   /* trait de crayon rouge qui entoure le titre au survol */
   const circle = `<svg class="pencil" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M18 52 C14 14 270 4 288 40 C300 72 60 92 22 62 C4 46 40 18 110 12"/></svg>`;
   const [une, ...autres] = v.articles;
-  const art = (x, cls) => `
+  const art = (x, cls) => {
+    const i = v.articles.indexOf(x);
+    return `
       <article class="article ${cls}">
         <div class="rub">${esc(x.rubrique)}</div>
-        <h2><a href="${x.lien}" target="_blank" rel="noopener">${esc(x.titre)}</a>${circle}</h2>
+        <h2><a href="${x.lien}" data-coupure="${i}">${esc(x.titre)}</a>${circle}</h2>
         <div class="by">${esc(x.date)}, source : ${esc(x.source)}</div>
         ${cls === 'une' ? '<div class="halftone"><canvas aria-hidden="true"></canvas><span>Illustration : nos envoyés spéciaux</span></div>' : ''}
         <p>${esc(x.resume)}</p>
-        <a class="read" href="${x.lien}" target="_blank" rel="noopener">Lire l'article</a>
+        <a class="read" href="${x.lien}" data-coupure="${i}">Lire mon analyse</a>
       </article>`;
+  };
   document.getElementById('veille-root').innerHTML = `
     <div class="gazette-top"><span>N° 129</span><span>Édition spéciale, ${esc(mois)}</span><span>Lyon</span></div>
     <div class="masthead">
@@ -2096,6 +2121,51 @@ function renderVeille() {
     <div class="articles">${autres.map(x => art(x, '')).join('')}</div>
     <div class="gazette-foot"><span>Imprimé à Lyon</span><span>Suite au prochain numéro</span></div>`;
 }
+
+/* Coupure de presse : au clic sur un article, mon analyse et le lien vers l'article original */
+function ouvrirCoupure(i) {
+  const x = CONTENU.veille.articles[i];
+  /* rangée dans body : la page du journal est transformée, un enfant « fixed » y défilerait */
+  let fond = document.getElementById('coupure');
+  if (!fond) {
+    fond = document.createElement('div');
+    fond.className = 'coupure-fond';
+    fond.id = 'coupure';
+    fond.innerHTML = '<article class="coupure" role="dialog" aria-modal="true" aria-labelledby="coupure-titre" tabindex="-1"></article>';
+    document.body.appendChild(fond);
+  }
+  const bloc = (titre, texte) => texte ? `<h3>${titre}</h3><p>${esc(texte)}</p>` : '';
+  const lie = x.lie
+    ? `<h3>En lien avec</h3><p>${x.lie.lien
+        ? `<a href="${x.lie.lien}" target="_blank" rel="noopener">${esc(x.lie.texte)}</a>`
+        : esc(x.lie.texte)}</p>` : '';
+  fond.querySelector('.coupure').innerHTML = `
+    <button class="coupure-fermer" type="button" aria-label="Fermer">×</button>
+    <div class="rub">${esc(x.rubrique)}</div>
+    <h2 id="coupure-titre">${esc(x.titre)}</h2>
+    <div class="by">${esc(x.date)}, source : ${esc(x.source)}</div>
+    ${bloc("L'article en bref", x.resume)}
+    ${bloc('Mon analyse', x.analyse)}
+    ${bloc("Ce qu'il m'a apporté", x.apport)}
+    ${lie}
+    <a class="coupure-lien" href="${x.lien}" target="_blank" rel="noopener">Consulter l'article en ligne ↗</a>`;
+  fond.hidden = false;
+  fond.querySelector('.coupure').focus();
+}
+function fermerCoupure() {
+  const fond = document.getElementById('coupure');
+  if (fond) fond.hidden = true;
+}
+document.addEventListener('click', e => {
+  const lien = e.target.closest('[data-coupure]');
+  if (lien) { e.preventDefault(); ouvrirCoupure(+lien.dataset.coupure); return; }
+  if (e.target.id === 'coupure' || e.target.closest('.coupure-fermer')) fermerCoupure();
+});
+/* Échap ferme d'abord la coupure, sans refermer tout le journal */
+addEventListener('keydown', e => {
+  const fond = document.getElementById('coupure');
+  if (e.key === 'Escape' && fond && !fond.hidden) { e.stopImmediatePropagation(); fermerCoupure(); }
+}, true);
 
 function renderEntreprise() {
   const e = CONTENU.entreprise;
